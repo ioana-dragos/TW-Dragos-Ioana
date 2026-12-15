@@ -158,3 +158,31 @@ gap: 10px;
 
 
 }
+
+.reviews-section {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.reviews-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+.review-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 12px;
+  background: #fafafa;
+}
+.review-actions a {
+  margin-right: 12px;
+  font-weight: bold;
+  text-decoration: none;
+}
+.btn-edit { color: #0d6efd; }
+.btn-delete { color: #dc3545; }

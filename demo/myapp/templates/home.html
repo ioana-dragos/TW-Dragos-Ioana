@@ -41,6 +41,27 @@
         <a href="{% url 'chatbot' %}" class="btn">Deschide ChatBot</a>
       </section>
     </div>
+
+    <section class="reviews-section">
+       <h2>Reviews</h2>
+       <a href="{% url 'submit_review' %}" class="btn">Leave a Review</a>
+       <ul class="reviews-list">
+        {% for review in reviews %}
+        <li class="review-card">
+        <p><strong>{{ review.email }}</strong> <small>({{ review.date }})</small></p>
+        <p>Rating: {{ review.rating }} / 5</p>
+        <p>{{ review.comment }}</p>
+        <div class="review-actions">
+          <a href="{% url 'update_review' review.id %}" class="btn-edit">Update</a>
+          <a href="{% url 'delete_review' review.id %}" class="btn-delete">Delete</a>
+        </div>
+      </li>
+    {% empty %}
+      <li>Nu există review-uri încă.</li>
+    {% endfor %}
+       </ul>
+      </section>
+
   </main>
 
   <footer>
