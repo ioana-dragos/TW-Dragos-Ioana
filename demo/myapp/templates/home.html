@@ -62,6 +62,21 @@
        </ul>
       </section>
 
+      <section class="posts-section">
+      <h2>Postări</h2>
+      {% for post in posts %}
+        <article class="post-card">
+          <h2 class="post-title">{{ post.title }}</h2>
+          <p class="post-date">Posted on {{ post.post_date }}</p>
+          <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-small">
+          <p>{{ post.paragraph }}</p>
+          <a href="{% url 'post_detail' post.id %}" class="btn">Detalii</a>
+        </article>
+      {% empty %}
+        <p>Nu există postări încă.</p>
+      {% endfor %}
+    </section>
+
   </main>
 
   <footer>

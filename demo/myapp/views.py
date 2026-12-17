@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404, HttpResponse
 from .models import Review
 from .forms import ReviewForm
+from .models import Review, Post
 
 def loadingscreen(request):
     return render(request, "loading.html")
@@ -30,8 +31,9 @@ def meals(request):
     return render(request, "meals.html")
 
 def home(request):
+    posts=Post.objects.all()
     reviews = Review.objects.all().order_by('-date')
-    return render(request, 'home.html', {'reviews': reviews})
+    return render(request, 'home.html', {'posts': posts, 'reviews': reviews})
 
 def submit_review(request):
     if request.method == 'POST':
@@ -60,3 +62,7 @@ def delete_review(request, review_id):
         review.delete_review()
         return redirect('home')
     return render(request, 'delete_review.html', {'review': review})
+
+def post_detail(request, post_id):
+    post=get_object_or_404(Post, pk=post_id)
+    return render(request, 'post_detail.html', {'post': post})

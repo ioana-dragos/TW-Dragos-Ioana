@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ post.title }}</title>
+  <link rel="stylesheet" href="{% static 'CSS/post_detail.css' %}">
+  <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
+</head>
+<body>
+  <div class="post-detail-container">
+    <h1>{{ post.title }}</h1>
+    <p class="post-date">Posted on {{ post.post_date }}</p>
+    <img src="{{ post.image.url }}" alt="{{ post.title }}" class="post-image">
+    <p>{{ post.paragraph }}</p>
+    <p>{{ post.more_details_for_the_dedicated_page }}</p>
+    <a href="{% url 'home' %}" class="back-link">Înapoi la Home</a>
+  </div>
+  <script src="{% static 'JS/cursor.js' %}"></script>
+</body>
+</html>
